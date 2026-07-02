@@ -21,9 +21,10 @@ target_channels: dict[int, int] = {}
 async def on_ready():
     print(f"  Logged in as {bot.user} (ID: {bot.user.id})")
     print("─────────────────────────────────────")
+    await bot.tree.sync()  # global sync (backup)
     for guild in bot.guilds:
         await bot.tree.sync(guild=guild)
-        print(f" Slash commands synced to {guild.name}")
+        print(f"✅ Slash commands synced to {guild.name}")
     reconnect_loop.start()
  
  
