@@ -18,7 +18,7 @@ bot = commands.Bot(command_prefix="!", intents=intents)
 target_channels: dict[int, int] = {}
  
 # Per-guild locks so on_voice_state_update and reconnect_loop can never
-# both try to connect() at the same time (this was the main source of
+# both try to connect() at the same time (this was the main source of nothing
 # the "bot rejoins on its own" behavior).
 reconnect_locks: dict[int, asyncio.Lock] = {}
  
